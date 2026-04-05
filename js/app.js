@@ -37,6 +37,20 @@ function renderCards(manifest) {
     const changelog = rom?.changelog || '';
     const url = rom?.url || `https://ygo-nds-roms.oss-cn-beijing.aliyuncs.com/roms/${game.year}.nds`;
 
+    const history = rom?.history || [];
+    let historyHTML = '';
+    if (history.length > 1) {
+      const items = history.map(h =>
+        `<li><span class="history-ver">v${h.version}</span><span class="history-date">${h.date || ''}</span>${h.changelog}</li>`
+      ).join('');
+      historyHTML = `
+        <button class="btn-history" onclick="toggleHistory(this)">版本历史 ▾</button>
+        <div class="history-panel">
+          <ul class="history-list">${items}</ul>
+        </div>
+      `;
+    }
+
     const card = document.createElement('div');
     card.className = 'rom-card';
     card.innerHTML = `
@@ -49,6 +63,7 @@ function renderCards(manifest) {
         </div>
         <div class="changelog">${changelog}</div>
         <a class="btn-download" href="${url}" download>下载 ROM</a>
+        ${historyHTML}
       </div>
     `;
     grid.appendChild(card);
@@ -60,6 +75,12 @@ function renderCards(manifest) {
     document.getElementById('appVersion').textContent = `v${app.version}`;
     document.getElementById('appDownload').href = app.url;
   }
+}
+
+function toggleHistory(btn) {
+  const panel = btn.nextElementSibling;
+  const isOpen = panel.classList.toggle('open');
+  btn.textContent = isOpen ? '版本历史 ▴' : '版本历史 ▾';
 }
 
 // Initial render with fallback

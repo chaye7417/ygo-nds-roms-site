@@ -218,6 +218,65 @@ body {
   text-decoration: none;
 }
 
+/* Version History */
+.btn-history {
+  display: block;
+  width: 100%;
+  padding: 6px;
+  margin-top: 8px;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.btn-history:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.history-panel {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.history-panel.open {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.history-list {
+  list-style: none;
+  margin-top: 8px;
+  padding: 0;
+}
+
+.history-list li {
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(42, 42, 58, 0.5);
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.history-list li:last-child {
+  border-bottom: none;
+}
+
+.history-ver {
+  color: var(--gold);
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+.history-date {
+  color: #666;
+  margin-right: 6px;
+}
+
 /* Loading skeleton */
 .skeleton {
   background: linear-gradient(90deg, #1a1a2e 25%, #222238 50%, #1a1a2e 75%);
